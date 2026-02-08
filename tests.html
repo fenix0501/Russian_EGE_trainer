@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тесты - Тренажёр ударений</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        .letter.vowel {
+            color: #4fc3f7 !important;
+            transition: color 0.2s;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Roboto', system-ui, sans-serif;
+            background-color: #1a1a1a;
+            color: #b0b0b0;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .header {
+            background-color: #2a2f2e;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+            color: #4fc3f7;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: #b0b0b0;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: #4fc3f7;
+            background-color: rgba(79, 195, 247, 0.1);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background-color: #2a2f2e;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .progress-card {
+            padding: 24px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 80px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .word-counter {
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .score {
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .word-settings {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .word-settings label {
+            font-size: 16px;
+        }
+
+        .word-settings select {
+            padding: 5px 10px;
+            background-color: #3a3f3e;
+            color: #b0b0b0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .main-card {
+            padding: 60px;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .word-display {
+            font-size: 80px;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+            justify-content: center;
+            user-select: none;
+        }
+
+        .letter {
+            transition: all 0.2s ease;
+        }
+
+        .letter.vowel {
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 8px;
+        }
+
+        .letter.vowel:hover {
+            color: #ffffff;
+            background-color: rgba(79, 195, 247, 0.2);
+        }
+
+        .letter.selected {
+            color: #4fc3f7;
+            background-color: rgba(79, 195, 247, 0.3);
+        }
+
+        .letter.correct {
+            color: #4caf50;
+            background-color: rgba(76, 175, 80, 0.3);
+        }
+
+        .letter.incorrect {
+            color: #f44336;
+            background-color: rgba(244, 67, 54, 0.3);
+        }
+
+        .feedback-message {
+            font-size: 24px;
+            font-weight: 600;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            height: 40px;
+        }
+
+        .feedback-message.show {
+            opacity: 1;
+        }
+
+        .feedback-message.correct-msg {
+            color: #4caf50;
+        }
+
+        .feedback-message.incorrect-msg {
+            color: #f44336;
+        }
+
+        .final-screen {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .final-screen h1 {
+            font-size: 48px;
+            color: #4fc3f7;
+        }
+
+        .final-screen .final-score {
+            font-size: 72px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .final-screen .percentage {
+            font-size: 32px;
+            margin-top: 10px;
+        }
+
+        .restart-button {
+            margin-top: 20px;
+            padding: 16px 40px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #ffffff;
+            background-color: #4fc3f7;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .restart-button:hover {
+            background-color: #00bcd4;
+            transform: translateY(-2px);
+        }
+
+        .restart-button:active {
+            transform: translateY(0);
+        }
+
+        .user-stats {
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+            background-color: #3a3f3e;
+            border-radius: 12px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            background-color: #4a504f;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #4fc3f7;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #b0b0b0;
+        }
+
+        .mistakes-section {
+            margin-top: 30px;
+        }
+
+        .mistakes-section h3 {
+            color: #4fc3f7;
+            margin-bottom: 15px;
+        }
+
+        .mistakes-list {
+            max-height: 200px;
+            overflow-y: auto;
+            background-color: #3a3f3e;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .test-options-section {
+            background-color: #3a3f3e;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        .test-options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .test-option-card {
+            background-color: #4a504f;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .test-option-card h4 {
+            color: #4fc3f7;
+            margin-bottom: 10px;
+        }
+
+        .test-option-card p {
+            margin-bottom: 15px;
+            color: #d0d0d0;
+        }
+
+        .mistake-item {
+            padding: 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .mistake-item:last-child {
+            border-bottom: none;
+        }
+
+        @media (max-width: 768px) {
+            .word-display {
+                font-size: 48px;
+            }
+
+            .main-card {
+                padding: 40px 20px;
+                min-height: 400px;
+            }
+
+            .progress-card {
+                padding: 20px;
+                font-size: 16px;
+            }
+
+            .final-screen h1 {
+                font-size: 36px;
+            }
+
+            .final-screen .final-score {
+                font-size: 56px;
+            }
+        }
+
+        .fade-out {
+            animation: fadeOut 0.3s ease;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+            }
+            to {
+                opacity: 0;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="nav">
+            <div class="logo">Тренажёр ударений</div>
+            <div class="nav-links">
+                <a href="index.html">Главная</a>
+                <a href="theory.html">Теория</a>
+                <a href="tests.html">Тесты</a>
+                <span id="authLinks">
+                    <a href="register.html">Регистрация</a>
+                    <a href="login.html">Вход</a>
+                </span>
+                <span id="profileLink" style="display: none;">
+                    <a href="profile.html">Профиль</a>
+                    <a href="#" onclick="logout()">Выход</a>
+                </span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="card progress-card">
+            <div class="word-counter" id="wordCounter">Слово 1 из 10</div>
+            <div class="word-settings">
+                <label for="wordCount">Количество слов: </label>
+                <select id="wordCount" onchange="updateWordCount()">
+                    <option value="5">5</option>
+                    <option value="10" selected>10</option>
+                    <option value="15">15</option>
+                    <option value="20">20</option>
+                    <option value="25">25</option>
+                </select>
+                <button class="restart-button" onclick="restartTest()">Начать тест заново</button>
+            </div>
+            <div class="score" id="score">Правильно: 0/0 ✓</div>
+        </div>
+
+        <div class="card main-card">
+            <div class="word-display" id="wordDisplay"></div>
+            <div class="feedback-message" id="feedbackMessage"></div>
+        </div>
+        
+        <div class="user-stats">
+            <h2>Статистика пользователя</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="totalTests">0</div>
+                    <div class="stat-label">Пройдено тестов</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="avgPercentage">0%</div>
+                    <div class="stat-label">Средний % правильных</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="totalMistakes">0</div>
+                    <div class="stat-label">Слов в ошибке</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="bestScore">0%</div>
+                    <div class="stat-label">Лучший результат</div>
+                </div>
+            </div>
+            
+            <div class="mistakes-section">
+                <h3>Слова, вызывающие затруднения:</h3>
+                <div class="mistakes-list" id="mistakesList"></div>
+            </div>
+
+            <div class="test-options-section">
+                <h3>Создать новый тест</h3>
+                <div class="test-options-grid">
+                    <div class="test-option-card">
+                        <h4>Тест на основе ошибок</h4>
+                        <p>Создайте персонализированный тест на основе слов, в которых вы допускали ошибки</p>
+                        <div style="margin: 15px 0;">
+                            <label for="mistakeTestCount">Количество слов: </label>
+                            <select id="mistakeTestCount">
+                                <option value="5">5</option>
+                                <option value="10" selected>10</option>
+                                <option value="15">15</option>
+                                <option value="20">20</option>
+                            </select>
+                        </div>
+                        <button class="restart-button" onclick="createMistakeTest()">Создать тест из ошибок</button>
+                    </div>
+
+                    <div class="test-option-card">
+                        <h4>Тест по уровню сложности</h4>
+                        <p>Выберите уровень сложности и создайте тест из слов соответствующего уровня</p>
+                        <div style="margin: 15px 0;">
+                            <label for="difficultyLevel">Уровень сложности: </label>
+                            <select id="difficultyLevel">
+                                <option value="all">Все слова</option>
+                                <option value="easy">Легкий</option>
+                                <option value="medium">Средний</option>
+                                <option value="hard">Сложный</option>
+                            </select>
+                        </div>
+                        <div style="margin: 15px 0;">
+                            <label for="customTestCount">Количество слов: </label>
+                            <select id="customTestCount">
+                                <option value="5">5</option>
+                                <option value="10" selected>10</option>
+                                <option value="15">15</option>
+                                <option value="20">20</option>
+                            </select>
+                        </div>
+                        <button class="restart-button" onclick="createCustomTest()">Создать тест</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="words_database.js"></script>
+    <script>
+        // Personalized test based on user mistakes
+        let words = [];
+        const vowels = ['а', 'е', 'ё', 'и', 'о', 'у', 'ы', 'э', 'ю', 'я'];
+
+        let currentWordIndex = 0;
+        let correctAnswers = 0;
+        let totalAnswers = 0;
+        let canClick = true;
+        let userMistakes = [];
+        let currentUser = null;
+
+        let wordDisplay, wordCounter, scoreDisplay, feedbackMessage;
+
+        // Check if user is logged in
+        function checkLoginStatus() {
+            const userData = localStorage.getItem('userData');
+            if (userData) {
+                currentUser = JSON.parse(userData);
+                loadUserMistakes();
+                updateStats();
+
+                // Initialize DOM elements after content is loaded
+                initializeElements();
+
+                // Get personalized test words based on user's mistakes
+                words = getPersonalizedTestWords();
+
+                // If no words found, fall back to general words
+                if (words.length === 0) {
+                    words = getWordsForLevel(10);
+                }
+            } else {
+                // If not logged in, redirect to login
+                window.location.href = 'login.html';
+            }
+        }
+
+        // Initialize DOM element references
+        function initializeElements() {
+            wordDisplay = document.getElementById('wordDisplay');
+            wordCounter = document.getElementById('wordCounter');
+            scoreDisplay = document.getElementById('score');
+            feedbackMessage = document.getElementById('feedbackMessage');
+
+            // Ensure elements exist before continuing
+            if (!wordDisplay || !wordCounter || !scoreDisplay || !feedbackMessage) {
+                console.error('One or more required DOM elements not found');
+            }
+        }
+
+        // Load user mistakes from localStorage
+        function loadUserMistakes() {
+            const mistakes = localStorage.getItem(`userMistakes_${currentUser.id}`);
+            if (mistakes) {
+                userMistakes = JSON.parse(mistakes);
+            } else {
+                userMistakes = [];
+            }
+            
+            // Update mistakes list display
+            updateMistakesList();
+        }
+
+        // Update the display of user mistakes
+        function updateMistakesList() {
+            const mistakesList = document.getElementById('mistakesList');
+            
+            if (userMistakes.length === 0) {
+                mistakesList.innerHTML = '<div class="mistake-item">Нет слов в ошибке</div>';
+                return;
+            }
+            
+            // Sort mistakes by count (most frequent first) if count exists
+            const sortedMistakes = [...userMistakes].sort((a, b) => {
+                const countA = a.count || 1;
+                const countB = b.count || 1;
+                return countB - countA;
+            });
+            
+            mistakesList.innerHTML = '';
+            sortedMistakes.slice(0, 10).forEach(mistake => {
+                const mistakeItem = document.createElement('div');
+                mistakeItem.className = 'mistake-item';
+                
+                if (mistake.count) {
+                    mistakeItem.textContent = `${mistake.word} (ошибок: ${mistake.count})`;
+                } else {
+                    mistakeItem.textContent = mistake.word;
+                }
+                
+                mistakesList.appendChild(mistakeItem);
+            });
+        }
+
+        // Get personalized test words based on user mistakes
+        function getPersonalizedTestWords() {
+            const wordCountSelect = document.getElementById('wordCount');
+            const selectedCount = wordCountSelect ? parseInt(wordCountSelect.value) : 10;
+
+            if (isNaN(selectedCount) || selectedCount <= 0) {
+                // Fallback to default value
+                return getWordsForLevel(10);
+            }
+
+            if (userMistakes.length === 0) {
+                // If no mistakes, provide general test
+                return getWordsForLevel(selectedCount);
+            }
+
+            // Take 70% from mistakes, 30% from other words
+            const mistakeCount = Math.min(Math.ceil(selectedCount * 0.7), userMistakes.length);
+            const randomCount = Math.min(selectedCount - mistakeCount, egeWords.length);
+
+            // Get words from user's mistakes
+            const mistakeWords = userMistakes.slice(0, mistakeCount);
+
+            // Get some random words from the full database if needed
+            let allWords = [...mistakeWords];
+            if (randomCount > 0) {
+                // Filter out words that are already in mistakes to avoid duplicates
+                const availableWords = egeWords.filter(word => !userMistakes.some(mistake => mistake.word === word.word));
+                const randomWords = availableWords.slice(0, randomCount);
+                allWords = [...mistakeWords, ...randomWords];
+            }
+
+            // Limit to selectedCount and shuffle
+            return allWords.slice(0, selectedCount).sort(() => 0.5 - Math.random());
+        }
+
+        // Get words based on difficulty level
+        function getWordsForLevel(wordCount) {
+            if (isNaN(wordCount) || wordCount <= 0) {
+                wordCount = 10; // default value
+            }
+            const allWords = egeWords;
+            const shuffled = [...allWords].sort(() => 0.5 - Math.random());
+            return shuffled.slice(0, Math.min(wordCount, allWords.length));
+        }
+
+        // Update user statistics display
+        function updateStats() {
+            const userStats = JSON.parse(localStorage.getItem(`userStats_${currentUser.id}`)) || [];
+            
+            // Calculate total tests
+            document.getElementById('totalTests').textContent = userStats.length;
+            
+            // Calculate average percentage
+            let totalPercentage = 0;
+            if (userStats.length > 0) {
+                userStats.forEach(stat => totalPercentage += stat.percentage);
+                document.getElementById('avgPercentage').textContent = Math.round(totalPercentage / userStats.length) + '%';
+            } else {
+                document.getElementById('avgPercentage').textContent = '0%';
+            }
+            
+            // Display number of mistakes
+            document.getElementById('totalMistakes').textContent = userMistakes.length;
+            
+            // Calculate best score
+            let bestScore = 0;
+            if (userStats.length > 0) {
+                bestScore = Math.max(...userStats.map(stat => stat.percentage));
+            }
+            document.getElementById('bestScore').textContent = bestScore + '%';
+        }
+
+        function isVowel(letter) {
+            return vowels.includes(letter.toLowerCase());
+        }
+
+        function getVowelIndex(word, letterIndex) {
+            let vowelCount = -1;
+            for (let i = 0; i <= letterIndex; i++) {
+                if (isVowel(word[i])) {
+                    vowelCount++;
+                }
+            }
+            return vowelCount;
+        }
+
+        function displayWord() {
+            if (currentWordIndex >= words.length) {
+                showFinalScreen();
+                return;
+            }
+
+            const currentWord = words[currentWordIndex];
+            wordDisplay.innerHTML = '';
+            wordDisplay.classList.add('fade-in');
+
+            for (let i = 0; i < currentWord.word.length; i++) {
+                const letter = currentWord.word[i];
+                const span = document.createElement('span');
+                span.textContent = letter;
+                span.className = 'letter';
+
+                if (isVowel(letter)) {
+                    span.classList.add('vowel');
+                    span.dataset.vowelIndex = getVowelIndex(currentWord.word, i);
+                    span.addEventListener('click', () => handleLetterClick(span, parseInt(span.dataset.vowelIndex)));
+                }
+
+                wordDisplay.appendChild(span);
+            }
+
+            setTimeout(() => {
+                wordDisplay.classList.remove('fade-in');
+            }, 300);
+
+            updateCounters();
+        }
+
+        function handleLetterClick(letterElement, vowelIndex) {
+            if (!canClick) return;
+
+            canClick = false;
+            const currentWord = words[currentWordIndex];
+            const isCorrect = vowelIndex === currentWord.stressIndex;
+
+            totalAnswers++;
+
+            if (isCorrect) {
+                correctAnswers++;
+                letterElement.classList.add('correct');
+                showFeedback('Правильно!', true);
+
+                setTimeout(() => {
+                    nextWord();
+                }, 1000);
+            } else {
+                letterElement.classList.add('incorrect');
+                
+                // Record mistake if user is registered
+                if (currentUser) {
+                    recordMistake(currentWord);
+                }
+                
+                showFeedback('Неправильно', false);
+
+                setTimeout(() => {
+                    showCorrectAnswer(currentWord.stressIndex);
+                    setTimeout(() => {
+                        nextWord();
+                    }, 1500);
+                }, 800);
+            }
+
+            updateCounters();
+        }
+
+        // Record user mistake in localStorage
+        function recordMistake(word) {
+            const mistakeExists = userMistakes.some(m => m.word === word.word);
+            if (!mistakeExists) {
+                userMistakes.push({...word});
+                localStorage.setItem(`userMistakes_${currentUser.id}`, JSON.stringify(userMistakes));
+            } else {
+                // Update the mistake count if it already exists
+                const existingMistake = userMistakes.find(m => m.word === word.word);
+                if (existingMistake.count) {
+                    existingMistake.count++;
+                } else {
+                    existingMistake.count = 2;
+                }
+                localStorage.setItem(`userMistakes_${currentUser.id}`, JSON.stringify(userMistakes));
+            }
+            
+            // Update the mistakes list display
+            updateMistakesList();
+        }
+
+        function showCorrectAnswer(correctVowelIndex) {
+            const vowelElements = document.querySelectorAll('.vowel');
+            vowelElements.forEach(el => {
+                if (parseInt(el.dataset.vowelIndex) === correctVowelIndex) {
+                    el.classList.remove('incorrect');
+                    el.classList.add('correct');
+                }
+            });
+        }
+
+        function showFeedback(message, isCorrect) {
+            feedbackMessage.textContent = message;
+            feedbackMessage.className = 'feedback-message show ' + (isCorrect ? 'correct-msg' : 'incorrect-msg');
+
+            setTimeout(() => {
+                feedbackMessage.classList.remove('show');
+            }, 800);
+        }
+
+        function nextWord() {
+            wordDisplay.classList.add('fade-out');
+
+            setTimeout(() => {
+                wordDisplay.classList.remove('fade-out');
+                currentWordIndex++;
+                canClick = true;
+                displayWord();
+            }, 300);
+        }
+
+        function updateCounters() {
+            wordCounter.textContent = `Слово ${currentWordIndex + 1} из ${words.length}`;
+            scoreDisplay.textContent = `Правильно: ${correctAnswers}/${totalAnswers} ✓`;
+        }
+
+        function showFinalScreen() {
+            const percentage = Math.round((correctAnswers / totalAnswers) * 100);
+
+            // Save test statistics if logged in
+            if (currentUser) {
+                saveTestStats(correctAnswers, totalAnswers, percentage);
+            }
+
+            wordDisplay.innerHTML = '';
+            feedbackMessage.style.display = 'none';
+
+            const finalScreen = document.createElement('div');
+            finalScreen.className = 'final-screen fade-in';
+            finalScreen.innerHTML = `
+                <h1>Тест завершён!</h1>
+                <div>
+                    <div class="final-score">${correctAnswers}/${totalAnswers}</div>
+                    <div class="percentage">${percentage}% правильных ответов</div>
+                </div>
+                <button class="restart-button" onclick="restartTest()">Пройти тест снова</button>
+            `;
+
+            document.querySelector('.main-card').innerHTML = '';
+            document.querySelector('.main-card').appendChild(finalScreen);
+        }
+
+        // Save test statistics
+        function saveTestStats(correct, total, percentage) {
+            const stats = {
+                correct: correct,
+                total: total,
+                percentage: percentage,
+                date: new Date().toISOString(),
+                type: 'test', // Mark as test rather than practice
+                mistakesCount: userMistakes.length
+            };
+            
+            // Add to user's statistics history
+            let userStats = JSON.parse(localStorage.getItem(`userStats_${currentUser.id}`)) || [];
+            userStats.push(stats);
+            localStorage.setItem(`userStats_${currentUser.id}`, JSON.stringify(userStats));
+            
+            // Update stats display
+            updateStats();
+        }
+
+
+        function restartTest() {
+            currentWordIndex = 0;
+            correctAnswers = 0;
+            totalAnswers = 0;
+            canClick = true;
+
+            // Get the selected word count from the dropdown
+            const wordCountSelect = document.getElementById('wordCount');
+            if (!wordCountSelect) {
+                console.error('Word count select element not found');
+                return;
+            }
+            const selectedCount = parseInt(wordCountSelect.value);
+
+            // Validate selected count
+            if (isNaN(selectedCount) || selectedCount <= 0) {
+                alert('Некорректное значение количества слов');
+                return;
+            }
+
+            // Reload personalized test words with the selected count
+            words = getPersonalizedTestWords();
+
+            // If no personalized words found, fall back to general words with selected count
+            if (words.length === 0) {
+                words = getWordsForLevel(selectedCount);
+            }
+
+            // Update the main card with the game elements
+            const mainCard = document.querySelector('.main-card');
+            if (!mainCard) {
+                console.error('Main card element not found');
+                return;
+            }
+            mainCard.innerHTML = `
+                <div class="word-display" id="wordDisplay"></div>
+                <div class="feedback-message" id="feedbackMessage"></div>
+            `;
+
+            // Reinitialize DOM references after resetting the content
+            initializeElements();
+
+            // Update counters with new word set
+            updateCounters();
+
+            // Reset feedback message display
+            if (feedbackMessage) {
+                feedbackMessage.style.display = 'block';
+                feedbackMessage.classList.remove('show', 'correct-msg', 'incorrect-msg');
+            }
+
+            displayWord();
+        }
+
+        // Update word count based on user selection
+        function updateWordCount() {
+            const wordCountSelect = document.getElementById('wordCount');
+            if (!wordCountSelect) {
+                console.error('Word count select element not found');
+                return;
+            }
+            const selectedCount = parseInt(wordCountSelect.value);
+
+            // Validate selected count
+            if (isNaN(selectedCount) || selectedCount <= 0) {
+                alert('Некорректное значение количества слов');
+                return;
+            }
+
+            // Reload personalized test words with new count
+            words = getPersonalizedTestWords();
+
+            // If no words found, fall back to general words
+            if (words.length === 0) {
+                words = getWordsForLevel(selectedCount);
+            }
+
+            // Reset test state
+            currentWordIndex = 0;
+            correctAnswers = 0;
+            totalAnswers = 0;
+            canClick = true;
+
+            // Update display
+            const mainCard = document.querySelector('.main-card');
+            if (!mainCard) {
+                console.error('Main card element not found');
+                return;
+            }
+            mainCard.innerHTML = `
+                <div class="word-display" id="wordDisplay"></div>
+                <div class="feedback-message" id="feedbackMessage"></div>
+            `;
+
+            // Reinitialize DOM references after resetting the content
+            initializeElements();
+
+            // Update counters
+            updateCounters();
+
+            // Reset feedback message display
+            if (feedbackMessage) {
+                feedbackMessage.style.display = 'block';
+                feedbackMessage.classList.remove('show', 'correct-msg', 'incorrect-msg');
+            }
+
+            displayWord();
+        }
+
+        // Check login status and update navigation
+        function updateNavBasedOnLogin() {
+            const authLinks = document.getElementById('authLinks');
+            const profileLink = document.getElementById('profileLink');
+
+            const userData = localStorage.getItem('userData');
+            if (userData) {
+                // User is logged in
+                authLinks.style.display = 'none';
+                profileLink.style.display = 'flex';
+                profileLink.style.gap = '20px';
+            } else {
+                // User is not logged in
+                authLinks.style.display = 'flex';
+                authLinks.style.gap = '20px';
+                profileLink.style.display = 'none';
+            }
+        }
+
+        // Initialize the test and update navigation when DOM is fully loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check login status first to ensure currentUser is set
+            checkLoginStatus();
+
+            // Delay initialization slightly to ensure all DOM elements are properly loaded
+            setTimeout(function() {
+                initializeElements(); // Make sure DOM elements are initialized
+                displayWord();
+                updateNavBasedOnLogin();
+            }, 100);
+        });
+
+        // Logout function
+        function logout() {
+            localStorage.removeItem('userData');
+            updateNavBasedOnLogin();
+            window.location.href = 'index.html';
+        }
+
+        // Create test based on user's mistakes
+        function createMistakeTest() {
+            try {
+                console.log("createMistakeTest function called");
+                // Check if user is logged in
+                if (!currentUser) {
+                    alert('Для создания теста необходимо войти в систему');
+                    return;
+                }
+
+                // Ensure userMistakes array is loaded
+                if (!userMistakes || userMistakes.length === 0) {
+                    loadUserMistakes();
+                }
+
+                console.log("User mistakes:", userMistakes);
+
+                // Get selected count with error checking
+                const mistakeTestCountElem = document.getElementById('mistakeTestCount');
+                if (!mistakeTestCountElem) {
+                    console.error('Element with ID "mistakeTestCount" not found');
+                    alert('Произошла ошибка при создании теста');
+                    return;
+                }
+                const mistakeTestCount = parseInt(mistakeTestCountElem.value);
+                console.log("Selected count:", mistakeTestCount);
+
+                // Validate the parsed value
+                if (isNaN(mistakeTestCount) || mistakeTestCount <= 0) {
+                    alert('Некорректное значение количества слов для теста из ошибок');
+                    return;
+                }
+
+                // Check if user has mistakes
+                if (!userMistakes || userMistakes.length === 0) {
+                    alert('У вас нет ошибок для создания теста. Сначала пройдите несколько тренировок.');
+                    return;
+                }
+
+                // Make sure we don't try to get more words than available
+                const actualCount = Math.min(mistakeTestCount, userMistakes.length);
+                // Create a test using only the user's mistake words
+                const mistakeWords = userMistakes.slice(0, actualCount);
+                console.log("Mistake words selected:", mistakeWords);
+
+                // Ensure we have words to use
+                if (mistakeWords.length === 0) {
+                    alert('Не удалось создать тест из ошибок. Недостаточно слов в вашем списке ошибок.');
+                    return;
+                }
+
+                words = [...mistakeWords].sort(() => 0.5 - Math.random()); // Shuffle the words
+                console.log("New words array:", words);
+
+                // Reset test state
+                currentWordIndex = 0;
+                correctAnswers = 0;
+                totalAnswers = 0;
+                canClick = true;
+
+                // Update display
+                const mainCard = document.querySelector('.main-card');
+                if (!mainCard) {
+                    console.error('Main card element not found');
+                    return;
+                }
+
+                mainCard.innerHTML = `
+                    <div class="word-display" id="wordDisplay"></div>
+                    <div class="feedback-message" id="feedbackMessage"></div>
+                `;
+
+                // Reinitialize DOM references after resetting the content
+                initializeElements();
+
+                // Update counters
+                updateCounters();
+
+                // Reset feedback message display
+                if (feedbackMessage) {
+                    feedbackMessage.style.display = 'block';
+                    feedbackMessage.classList.remove('show', 'correct-msg', 'incorrect-msg');
+                }
+
+                console.log("About to call displayWord");
+                displayWord();
+            } catch (error) {
+                console.error("Error in createMistakeTest:", error);
+                alert("Произошла ошибка при создании теста из ошибок: " + error.message);
+            }
+        }
+
+        // Create custom test by difficulty level
+        function createCustomTest() {
+            try {
+                console.log("createCustomTest function called");
+                // Check if user is logged in
+                if (!currentUser) {
+                    alert('Для создания теста необходимо войти в систему');
+                    return;
+                }
+
+                const difficultyLevelElem = document.getElementById('difficultyLevel');
+                const customTestCountElem = document.getElementById('customTestCount');
+
+                if (!difficultyLevelElem || !customTestCountElem) {
+                    console.error('One or more required elements not found');
+                    alert('Произошла ошибка при создании теста');
+                    return;
+                }
+
+                const difficultyLevel = difficultyLevelElem.value;
+                const customTestCount = parseInt(customTestCountElem.value);
+                console.log("Difficulty level:", difficultyLevel);
+                console.log("Custom test count:", customTestCount);
+
+                // Validate the parsed value
+                if (isNaN(customTestCount) || customTestCount <= 0) {
+                    alert('Некорректное значение количества слов для теста');
+                    return;
+                }
+
+                // Get words based on difficulty
+                words = getWordsByDifficulty(difficultyLevel, customTestCount);
+                console.log("Words for custom test:", words);
+
+                // Ensure we have words to use
+                if (words.length === 0) {
+                    alert('Не удалось создать тест. Не найдено слов для выбранного уровня сложности.');
+                    return;
+                }
+
+                // Reset test state
+                currentWordIndex = 0;
+                correctAnswers = 0;
+                totalAnswers = 0;
+                canClick = true;
+
+                // Update display
+                const mainCard = document.querySelector('.main-card');
+                if (!mainCard) {
+                    console.error('Main card element not found');
+                    return;
+                }
+
+                mainCard.innerHTML = `
+                    <div class="word-display" id="wordDisplay"></div>
+                    <div class="feedback-message" id="feedbackMessage"></div>
+                `;
+
+                // Reinitialize DOM references after resetting the content
+                initializeElements();
+
+                // Update counters
+                updateCounters();
+
+                // Reset feedback message display
+                if (feedbackMessage) {
+                    feedbackMessage.style.display = 'block';
+                    feedbackMessage.classList.remove('show', 'correct-msg', 'incorrect-msg');
+                }
+
+                displayWord();
+            } catch (error) {
+                console.error("Error in createCustomTest:", error);
+                alert("Произошла ошибка при создании теста: " + error.message);
+            }
+        }
+
+        // Get words by difficulty level (heuristic approach based on word characteristics)
+        function getWordsByDifficulty(difficulty, count) {
+            let filteredWords = [];
+
+            // Simple heuristic: categorize by word length and complexity
+            if (difficulty === 'easy') {
+                // Select shorter words (less than or equal to 6 characters)
+                filteredWords = egeWords.filter(word => word.word.length <= 6);
+            } else if (difficulty === 'medium') {
+                // Select medium length words (7-9 characters)
+                filteredWords = egeWords.filter(word => word.word.length > 6 && word.word.length <= 9);
+            } else if (difficulty === 'hard') {
+                // Select longer words (more than 9 characters)
+                filteredWords = egeWords.filter(word => word.word.length > 9);
+            } else {
+                // If 'all' or any other value, use all words
+                filteredWords = [...egeWords];
+            }
+
+            // Shuffle the filtered words
+            const shuffled = [...filteredWords].sort(() => 0.5 - Math.random());
+            return shuffled.slice(0, Math.min(count, shuffled.length));
+        }
+
+    </script>
+</body>
+</html>

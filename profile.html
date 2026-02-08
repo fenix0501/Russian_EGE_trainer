@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль пользователя - Тренажёр ударений</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Roboto', system-ui, sans-serif;
+            background-color: #1a1a1a;
+            color: #b0b0b0;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .header {
+            background-color: #2a2f2e;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+            color: #4fc3f7;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: #b0b0b0;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: #4fc3f7;
+            background-color: rgba(79, 195, 247, 0.1);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .profile-header {
+            background-color: #2a2f2e;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .profile-header h1 {
+            font-size: 32px;
+            color: #4fc3f7;
+            margin-bottom: 10px;
+        }
+
+        .profile-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .stats-card, .mistakes-card {
+            background-color: #2a2f2e;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 25px;
+        }
+
+        .card-title {
+            font-size: 24px;
+            color: #4fc3f7;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .stat-item {
+            background-color: #3a3f3e;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #4fc3f7;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #b0b0b0;
+        }
+
+        .mistakes-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .mistake-item {
+            padding: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .mistake-item:last-child {
+            border-bottom: none;
+        }
+
+        .actions {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background-color: #4fc3f7;
+            color: #1a1a1a;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 18px;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+            margin: 0 10px;
+        }
+
+        .btn:hover {
+            background-color: #00bcd4;
+            transform: translateY(-2px);
+        }
+
+        .btn-logout {
+            background-color: #f44336;
+            color: white;
+        }
+
+        .btn-logout:hover {
+            background-color: #d32f2f;
+        }
+
+        .progress-chart {
+            background-color: #3a3f3e;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .chart-title {
+            text-align: center;
+            margin-bottom: 15px;
+            color: #4fc3f7;
+        }
+
+        .chart-bar {
+            height: 20px;
+            background-color: #4caf50;
+            border-radius: 10px;
+            margin: 5px 0;
+            transition: width 1s ease;
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .profile-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="nav">
+            <div class="logo">Тренажёр ударений</div>
+            <div class="nav-links">
+                <a href="index.html">Главная</a>
+                <a href="theory.html">Теория</a>
+                <a href="tests.html">Тесты</a>
+                <a href="register.html">Регистрация</a>
+                <a href="login.html">Вход</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="profile-header">
+            <h1 id="profileName">Добро пожаловать!</h1>
+            <p>Ваш прогресс в тренажёре постановки ударения</p>
+        </div>
+        
+        <div class="profile-content">
+            <div class="stats-card">
+                <h2 class="card-title">Статистика</h2>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalTests">0</div>
+                        <div class="stat-label">Пройдено тестов</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="avgPercentage">0%</div>
+                        <div class="stat-label">Средний %</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="bestScore">0%</div>
+                        <div class="stat-label">Лучший результат</div>
+                    </div>
+                </div>
+                
+                <div class="progress-chart">
+                    <div class="chart-title">Динамика прогресса</div>
+                    <div id="progressBars"></div>
+                </div>
+            </div>
+            
+            <div class="mistakes-card">
+                <h2 class="card-title">Частые ошибки</h2>
+                <div class="mistakes-list" id="mistakesList">
+                    <p>Загрузка данных...</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="actions">
+            <a href="tests.html" class="btn">Пройти тест</a>
+            <a href="index.html" class="btn">Главная</a>
+            <button class="btn btn-logout" onclick="logout()">Выход</button>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = null;
+        let userMistakes = [];
+        let userStats = [];
+
+        // Check if user is logged in
+        function checkLoginStatus() {
+            const userData = localStorage.getItem('userData');
+            if (!userData) {
+                // If not logged in, redirect to login
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            currentUser = JSON.parse(userData);
+            document.getElementById('profileName').textContent = `Профиль: ${currentUser.username}`;
+            
+            loadUserMistakes();
+            loadUserStats();
+            updateStats();
+        }
+
+        // Load user mistakes from localStorage
+        function loadUserMistakes() {
+            const mistakes = localStorage.getItem(`userMistakes_${currentUser.id}`);
+            if (mistakes) {
+                userMistakes = JSON.parse(mistakes);
+            } else {
+                userMistakes = [];
+            }
+        }
+
+        // Load user statistics from localStorage
+        function loadUserStats() {
+            const stats = localStorage.getItem(`userStats_${currentUser.id}`);
+            if (stats) {
+                userStats = JSON.parse(stats);
+            } else {
+                userStats = [];
+            }
+        }
+
+        // Update profile statistics
+        function updateStats() {
+            // Calculate total tests (type='test')
+            const tests = userStats.filter(stat => stat.type === 'test').length;
+
+            document.getElementById('totalTests').textContent = tests;
+
+            // Calculate average percentage
+            if (userStats.length > 0) {
+                const totalPercentage = userStats.reduce((sum, stat) => sum + stat.percentage, 0);
+                const avgPercentage = Math.round(totalPercentage / userStats.length);
+                document.getElementById('avgPercentage').textContent = avgPercentage + '%';
+            } else {
+                document.getElementById('avgPercentage').textContent = '0%';
+            }
+
+            // Calculate best score
+            if (userStats.length > 0) {
+                const bestScore = Math.max(...userStats.map(stat => stat.percentage));
+                document.getElementById('bestScore').textContent = bestScore + '%';
+            } else {
+                document.getElementById('bestScore').textContent = '0%';
+            }
+
+            // Update mistakes list
+            updateMistakesList();
+
+            // Update progress chart
+            updateProgressChart();
+        }
+
+        // Update the display of user mistakes
+        function updateMistakesList() {
+            const mistakesList = document.getElementById('mistakesList');
+            
+            if (userMistakes.length === 0) {
+                mistakesList.innerHTML = '<p>Нет слов в ошибке</p>';
+                return;
+            }
+            
+            // Sort mistakes by count (most frequent first) if count exists
+            const sortedMistakes = [...userMistakes].sort((a, b) => {
+                const countA = a.count || 1;
+                const countB = b.count || 1;
+                return countB - countA;
+            });
+            
+            mistakesList.innerHTML = '';
+            sortedMistakes.slice(0, 10).forEach(mistake => {
+                const mistakeItem = document.createElement('div');
+                mistakeItem.className = 'mistake-item';
+                
+                if (mistake.count) {
+                    mistakeItem.innerHTML = `<span>${mistake.word}</span><span>ошибок: ${mistake.count}</span>`;
+                } else {
+                    mistakeItem.textContent = mistake.word;
+                }
+                
+                mistakesList.appendChild(mistakeItem);
+            });
+        }
+
+        // Update progress chart
+        function updateProgressChart() {
+            const progressBars = document.getElementById('progressBars');
+            progressBars.innerHTML = '';
+            
+            // Show last 5 sessions
+            const recentStats = userStats.slice(-5).reverse();
+            
+            if (recentStats.length === 0) {
+                progressBars.innerHTML = '<p>Нет данных для отображения</p>';
+                return;
+            }
+            
+            recentStats.forEach((stat, index) => {
+                const barContainer = document.createElement('div');
+                barContainer.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                        <span>${new Date(stat.date).toLocaleDateString()}</span>
+                        <span>${stat.percentage}%</span>
+                    </div>
+                    <div class="chart-bar" style="width: ${stat.percentage}%"></div>
+                `;
+                progressBars.appendChild(barContainer);
+            });
+        }
+
+        // Logout function
+        function logout() {
+            localStorage.removeItem('userData');
+            window.location.href = 'index.html';
+        }
+
+        // Initialize the profile page
+        checkLoginStatus();
+    </script>
+</body>
+</html>
